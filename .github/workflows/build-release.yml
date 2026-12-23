@@ -18,10 +18,10 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Set up Python on Windows
         if: runner.os == 'Windows'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install Linux Python and Tk
@@ -58,7 +58,7 @@ jobs:
           cp "dist/NETPROBE-by-0sn1s.in" release/
           chmod +x "release/NETPROBE-by-0sn1s.in"
           (cd release && sha256sum "NETPROBE-by-0sn1s.in" > SHA256SUMS-Linux.txt)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: NETPROBE-${{ runner.os }}-x64
           path: release/*
@@ -70,7 +70,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: release-assets
           merge-multiple: true
