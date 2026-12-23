@@ -1,20 +1,22 @@
-# NetProbe
+# NETPROBE by 0sn1s.in
 
-NetProbe is a locally run desktop utility for network and port discovery. Scanning is performed on the computer where the application is launched; it is not a website-hosted scanning service.
+NETPROBE by 0sn1s.in is a locally run desktop utility for network and port discovery. Scanning is performed on the computer where the application is launched; it is not a website-hosted scanning service.
 
 ## Desktop application
 
+- **Brand:** NETPROBE by 0sn1s.in
 - **Primary source:** `netprobe-v2.py`
 - **Interface:** Python Tkinter
 - **Scan capabilities:** ARP host discovery, ICMP/TCP reachability checks, TCP connect scans, and UDP probes.
 - **Optional packet features:** Scapy enables ARP discovery and raw-packet ICMP functionality where supported.
 - **Reports:** HTML dashboard, JSON, and CSV.
+- **Branding:** Application title, header byline, Help > About, report footer and website link.
 
-## Tested desktop builds
+## Desktop builds
 
-The author has tested the supplied Windows and Linux executables and confirmed that they launch and work.
+The author previously tested the supplied Windows and Linux executables. The branding refresh updates the Python source; new branded executable builds still need to be produced and functionally tested on their respective target operating systems before replacing or publishing those binaries.
 
-Download the corresponding build from the [GitHub Releases](https://github.com/raghavendrakumarvs/NETPROBE/releases) page when a release is available. The release should identify platform, architecture, version, build date, and SHA-256 checksum.
+Use the [GitHub Releases](https://github.com/raghavendrakumarvs/NETPROBE/releases) page for versioned, validated builds when available.
 
 ## Run from source
 
@@ -37,14 +39,12 @@ Only scan systems and networks for which you have explicit authorisation. Use ap
 
 ## Repository contents
 
-```
-netprobe-v2.py       Primary Tkinter desktop source
-docs/                Usage, build and security notes
-```
+- `netprobe-v2.py` — primary branded Tkinter desktop source.
+- `docs/` — usage, build, security and branding notes.
 
 ## Project status
 
-NetProbe is a personal, non-commercial utility. The Windows and Linux executables have been tested by the author. This confirmation does not constitute a formal certification or guarantee of compatibility with every operating system, network, or environment.
+The desktop source branding refresh does not constitute a new binary release or formal certification. Validate builds on each target operating system before distribution.
 
 ## Licence
 
