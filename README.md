@@ -1,51 +1,51 @@
 # NetProbe
 
-NetProbe is a locally run desktop utility for network and port discovery. Scanning is performed by the application on the computer where it is launched; this repository does not provide a hosted scanning service or website-based scan execution.
+NetProbe is a locally run desktop utility for network and port discovery. Scanning is performed on the computer where the application is launched; it is not a website-hosted scanning service.
 
-## Current source baseline
+## Desktop application
 
-- **Primary desktop source:** `netprobe-v2.py`
+- **Primary source:** `netprobe-v2.py`
 - **Interface:** Python Tkinter
-- **Optional packet features:** Scapy for ARP discovery and ICMP probing
-- **Scan methods:** ARP host discovery, ICMP/TCP reachability checks, TCP connect scans, and UDP probes
-- **Reports:** HTML dashboard, JSON, and CSV (as implemented by the source)
+- **Scan capabilities:** ARP host discovery, ICMP/TCP reachability checks, TCP connect scans, and UDP probes.
+- **Optional packet features:** Scapy enables ARP discovery and raw-packet ICMP functionality where supported.
+- **Reports:** HTML dashboard, JSON, and CSV.
 
-The source is retained as an exploratory utility. It has not yet undergone a complete cross-platform functional, security, or performance validation. Do not interpret a scan result as a definitive statement that a service is absent: filtering, timeouts, host firewalls, and network conditions can affect observations. In particular, a UDP timeout is ambiguous and is represented as `open|filtered`.
+## Tested desktop builds
 
-## Requirements
+The author has tested the supplied Windows and Linux executables and confirmed that they launch and work.
 
-- Python 3.10 or later is a suggested starting point; the exact supported version has not yet been formally pinned.
-- Tkinter (often provided by the operating-system Python package).
-- Scapy is optional. Without it, ARP scanning is unavailable and the ICMP helper uses TCP reachability fallbacks.
-- Packet capture / raw-packet features may require elevated privileges and platform-specific packet-driver support.
+Download the corresponding build from the [GitHub Releases](https://github.com/raghavendrakumarvs/NETPROBE/releases) page when a release is available. The release should identify platform, architecture, version, build date, and SHA-256 checksum.
 
-Install the optional Python dependency:
+## Run from source
+
+Python 3 and Tkinter are required. Scapy is optional:
 
 ```bash
 python -m pip install scapy
-```
-
-Run from source:
-
-```bash
 python netprobe-v2.py
 ```
 
+Packet capture and raw-packet features may require elevated privileges and platform-specific packet-driver support. Without Scapy, ARP is unavailable and the ICMP helper uses TCP connectivity fallbacks.
+
+## Interpreting results
+
+A scan result is an observation, not a guarantee that a service is absent or vulnerable. Filtering, host firewalls, timeouts, and network conditions affect results. A UDP timeout is ambiguous and is represented as `open|filtered`.
+
 ## Use responsibly
 
-Only scan systems and networks for which you have explicit authorisation. Start with narrow targets and conservative port ranges. Network discovery and port probing can trigger security monitoring or disrupt fragile systems. Obtain written approval and follow the target organisation's rules of engagement.
+Only scan systems and networks for which you have explicit authorisation. Use approved targets, conservative ranges and concurrency, and follow the engagement's rules of engagement. Generated reports may disclose sensitive network information and should be handled accordingly.
 
-## Repository layout
+## Repository contents
 
 ```
 netprobe-v2.py       Primary Tkinter desktop source
 docs/                Usage, build and security notes
 ```
 
-## Platform builds
+## Project status
 
-The Windows and Linux executables are distributed separately from the source repository because they are large binary build artifacts. No binary release is published from this documentation update. When a release is prepared, publish versioned assets with SHA-256 checksums and build metadata.
+NetProbe is a personal, non-commercial utility. The Windows and Linux executables have been tested by the author. This confirmation does not constitute a formal certification or guarantee of compatibility with every operating system, network, or environment.
 
 ## Licence
 
-No open-source licence is currently granted by this repository. Public visibility on GitHub does not itself grant permission to reuse, modify, or redistribute the code. A licence can be added once the author selects one.
+No open-source licence is currently granted by this repository. Public visibility on GitHub does not itself grant permission to reuse, modify, or redistribute the code. A licence can be selected separately.
