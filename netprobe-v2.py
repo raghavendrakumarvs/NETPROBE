@@ -43,8 +43,27 @@ import time
 import webbrowser
 from datetime import datetime
 import tkinter as tk
+import ctypes
 
 APP_ICON_PNG = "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"
+
+def _load_private_inter_font():
+    """Load the bundled Inter variable font privately for this process on Windows."""
+    if os.name != "nt":
+        return False
+    base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    font_path = os.path.join(base_dir, "assets", "fonts", "Inter.ttf")
+    if not os.path.isfile(font_path):
+        return False
+    try:
+        # FR_PRIVATE keeps the font available to this app without installing it system-wide.
+        return bool(ctypes.windll.gdi32.AddFontResourceExW(font_path, 0x10, 0))
+    except Exception:
+        return False
+
+
+UI_FONT = "Inter" if _load_private_inter_font() else "Segoe UI"
+
 
 def _make_master_brand_icon(root):
     image = tk.PhotoImage(data=APP_ICON_PNG)
@@ -55,7 +74,7 @@ def _add_master_wordmark(parent):
     frame=tk.Frame(parent,bg="#1e293b")
     frame.grid(row=0,column=2,sticky="e",padx=(8,16))
     for part,color in (("0sn","#F5F7FA"),("1","#00E5FF"),("s.in","#F5F7FA")):
-        tk.Label(frame,text=part,bg="#1e293b",fg=color,font=("Segoe UI",13,"bold")).pack(side="left")
+        tk.Label(frame,text=part,bg="#1e293b",fg=color,font=(UI_FONT,13,"bold")).pack(side="left")
     return frame
 
 
