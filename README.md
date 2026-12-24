@@ -10,7 +10,7 @@ NETPROBE by 0sn1s.in is a locally run desktop utility for network and port disco
 - **Scan capabilities:** ARP host discovery, ICMP/TCP reachability checks, TCP connect scans, and UDP probes.
 - **Optional packet features:** Scapy enables ARP discovery and raw-packet ICMP functionality where supported.
 - **Reports:** HTML dashboard, JSON, and CSV.
-- **Branding:** Application title, header byline, Help > About, report footer and website link.
+- **Branding:** Master-system NETPROBE app mark in the window and header, 0sn1s.in wordmark in the header, plus reusable SVG assets under `assets/branding/`.
 
 ## Desktop builds
 
