@@ -44,36 +44,11 @@ import webbrowser
 from datetime import datetime
 import tkinter as tk
 
-def _make_master_brand_icon(root, app_name):
-    """Render the supplied application mark as a Tk PhotoImage."""
-    image = tk.PhotoImage(width=64, height=64)
-    image.put("#0B1220", to=(0, 0, 64, 64))
-    def line(x0, y0, x1, y1, color, width=2):
-        steps = max(abs(x1-x0), abs(y1-y0), 1)
-        for i in range(steps + 1):
-            x, y = round(x0+(x1-x0)*i/steps), round(y0+(y1-y0)*i/steps)
-            for dx in range(-width//2, width//2+1):
-                for dy in range(-width//2, width//2+1):
-                    if 0 <= x+dx < 64 and 0 <= y+dy < 64:
-                        image.put(color, (x+dx, y+dy))
-    def circle(cx, cy, radius, color, width=2, fill=False):
-        inner = max(0, radius-width)
-        for y in range(max(0,cy-radius), min(64,cy+radius+1)):
-            for x in range(max(0,cx-radius), min(64,cx+radius+1)):
-                d2=(x-cx)**2+(y-cy)**2
-                if d2 <= radius**2 and (fill or d2 >= inner**2):
-                    image.put(color,(x,y))
-    c="#00E5FF"
-    for x,y,sx,sy in ((14,14,1,1),(50,14,-1,1),(14,50,1,-1),(50,50,-1,-1)):
-        line(x,y,x+sx*7,y,c,2); line(x,y,x,y+sy*7,c,2)
-    if app_name == "netprobe":
-        line(32,22,18,43,c,3); line(32,22,46,43,c,3); line(18,43,46,43,c,3)
-        circle(32,19,5,"#F5F7FA",2); circle(16,46,5,"#F5F7FA",2); circle(48,46,5,"#F5F7FA",2)
-    else:
-        circle(32,32,17,c,2); circle(32,32,9,"#F5F7FA",2); circle(32,32,2,c,2,True)
-        line(32,13,32,20,c,2); line(32,44,32,51,c,2)
-        line(13,32,20,32,c,2); line(44,32,51,32,c,2)
-    root.iconphoto(True,image)
+APP_ICON_PNG = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGgklEQVR42uWbfWiVVRzHP/e5u+qdxJgaiM5lL2w0jaI02RqFBtvcpbUlzmIq2ITRtCEKEy0iihldQsLcQGtQTBEMdCwWc8tZ5GumSelk1nKuNyxdf5S51/v0xz3n8dy75748983t7gcXnnvPueec3/f3ds7vOT9banomJmQDNGBUfM8BngOWiud7gWmML/oP+B04B7QAnwH/iDa7wosvoyYAaIBHPOcCW4AiYDoTi34C9gD1wO1AIPgDIDulAm5gg9I2KjRDfsYj6eIjBQlwCXgF+NoMBLvDmeYv+UygDXhefPcoJjGemcdPQLpgdjawFrgOnAVSFA03AJDMzwO+BBYAw6KzNs6ZDgaG9GOa8GH/AidUEOwOZ5rs6AS+AB4GRgAHyUGaYsJFQA9wQZiDrikovQc8pkg+mcim2P+HwEKpGZL5xcJRjCYh8yoIiPDdKAAx1GO74kVtJC/ZhXk/CbwEeDQgS9iGnsTS9/cJOlALODRghVALD5ODpNY/AizTgGV+NjIZSAq7PEWEPUsADO3YiaeoIGC7c9tW9COtsfVghS5uv/NuYLG2tTNl+2arDvEpDZhlBYBQzAMMPvNs0PbK6ip+673k8wlFocb0FBUwtGOnVTOYZ0tNz9StSGLg/EVDyvReNd+Qd3cF/H8oZufOXxBYbNk55g3z7ze0Y9rjCy1pVuRev/dqUEZDMb+xppbDLV4zKStxsXuX2+gTCIRA80XjvLREeZ2yEpfxnFG40mAe4HBLKxmFK037JiokxJ1y8/MA2H+w2VSSencX+w82+/RNKgAqyksBOHX8ZMA+sk32TSoATp85F5e+EwaAnmu/ALC6YlXAPrJN9k3I4cDhTHvTyh8cvdfwjOjYD+6zNFFHRydbNm0gI2MOs+fMpaOj06fd7a6juNC7KV3uWmGNi5t/4bnvIaY17oWeH61tsKzuA6KNBDLcSYfob/NqeEzIGTmRAJiBoFKimY9uIxQhNQ/CgX6dNZ5hFnd+DsDZZcU0aQ6cg3chS5JoDZBbab3rCs7VLwBwe98hbDlZEW1lJ0wUkAcpSalNjabPFg40EwsAW3aOcYrU2tp9jsv6kVa0tnbjVGcrdCWfCYSj5mbmkRQaMFJZbTDv3LY1aCIFwJaTxUhldfJogBXJJtohxl0DfBzf26+H7K/2SYRDjCsAtkKX4fhS6hvCSqDo3V2k1DckzCHG1QSk6keiztH8d1xogKq+wRxfKIcYb1OICwDBYn64NGZvECghOh5NIJaePN57g6g0oKzENSa/73bXhRXzrZqCLScLt7tuzHzRJlAj1gC3uy5o7m5mv26ocLTkKSrg5ozAye/TZ86xYtXaxAGgMv+GexeNDXtMz/oz+2NjXSrzas6gsrqKt2prjORKbe1r8QdAZTJQAkO+ANl0Y4j97ceiYr6iYCnvz5oCmL81Cmc9MU2IqPn9QJNtrKll9y4363q+59PwX1ia0roHP4FZi9hYU2vafrilldz8PCrKS8nNz7MMQMROMFh+v1lkdh5dsihq9ZdjNA9GtpaYA+BYkuujCWZUOjX28TrYmHItcm1xBeDk9HSvbQaJAKqZREvhvC6Ta5FriysATZrDJxr4U2V1VVivwayaWkV5KZXVVaYRyWxtcYsCA+cvssYzbHhmVUqqVkQalsLZc5jNt+nGEE2aw/LOM+ILEhs++sCIwf6k7g1iRWrMN5uvfv2rEW29IwZATlRW4iI7M4MZmZmcOn4y7i82ykpc5Obn0d/XR3ffr8Z8/uuKOwCBLkLZsnMs3xyxcso0G1u9QBUJALfw1geEfc4PdUnK4o2tuznvoAbId9FhXZScsn1zyEPO1K+Oxlz6oca0yLzU+hu21PTMRuBlvBel7UwO8ogtQIcGfBrv9Ng4JKkBnRpwFPjBihkkAWnAAHBIw1sg4cZ73W4yADAieG0DrsiKkQPAN+J4PJrkqi+zK3Wq3Y8ClUItklkTRoSjbwC+Bex2hzNNFz9eB67hrR9QawSThYbxFoJ9B7wotMEjy+ZktcgFvOWmy/3CRbIw/zPe6pibQri6WjjpESCcAP4AirlTY8ME1AZdMeUUvDXFxWLjZ5QHawFsZC/eQumL3CmelFWk+gRgWpqwXay9Hnga6BO/jakc9R/EDvQCHwN/Aw8AM5k4pbMacAtvFfl6IdBhfAvDjcNQoMHUQuN78JaelgBPAHOsHKASRAPAn8Bl4Jhg/rLCi6n2/g/EZ44Do/V9/QAAAABJRU5ErkJggg=="
+
+def _make_master_brand_icon(root):
+    image = tk.PhotoImage(data=APP_ICON_PNG)
+    root.iconphoto(True, image)
     return image
 
 def _add_master_wordmark(parent):
@@ -515,7 +490,7 @@ class NetProbeGUI:
         self.root.title("NETPROBE by 0sn1s.in | v2.0 — Network & Port Intelligence Scanner")
         self.root.geometry("1050x760")
         self.root.configure(bg="#0f172a")
-        self.app_icon = _make_master_brand_icon(self.root, "netprobe")
+        self.app_icon = _make_master_brand_icon(self.root)
         self._build_brand_menu()
         self.current_font_size = 11
         self.scan_data: dict = {}
