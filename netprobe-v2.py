@@ -524,7 +524,7 @@ class NetProbeGUI:
         self.style.configure("TLabelframe",     background="#0f172a", foreground="#94a3b8",
                               bordercolor="#334155", relief="solid")
         self.style.configure("TLabelframe.Label", background="#0f172a", foreground="#38bdf8",
-                              font=("Segoe UI", 9, "bold"))
+                              font=(UI_FONT, 9, "bold"))
         self.style.configure("TCheckbutton", background="#0f172a", foreground="#e2e8f0")
         self.style.map("TCheckbutton", background=[("active","#0f172a")])
 
@@ -554,19 +554,19 @@ class NetProbeGUI:
                                    bg="#1e293b", fg="#38bdf8", font=("Courier", 16, "bold"))
         self.title_lbl.grid(row=0, column=1, sticky="w")
         self.brand_lbl = tk.Label(hdr, text="by 0sn1s.in  |  Network Discovery & Assessment",
-                                  bg="#1e293b", fg="#94a3b8", font=("Segoe UI", 9, "italic"))
+                                  bg="#1e293b", fg="#94a3b8", font=(UI_FONT, 9, "italic"))
         self.brand_lbl.grid(row=1, column=1, sticky="w")
 
         _add_master_wordmark(hdr)
         zoom_frame = tk.Frame(hdr, bg="#1e293b")
         zoom_frame.grid(row=0, column=3, rowspan=2, sticky="e", padx=8)
         tk.Label(zoom_frame, text="FONT ZOOM:", bg="#1e293b", fg="#e2e8f0",
-                  font=("Segoe UI", 8, "bold")).pack(side="left", padx=4)
+                  font=(UI_FONT, 8, "bold")).pack(side="left", padx=4)
         tk.Button(zoom_frame, text=" A- ", bg="#334155", fg="#e2e8f0",
-                   font=("Segoe UI", 9, "bold"), bd=0, padx=5,
+                   font=(UI_FONT, 9, "bold"), bd=0, padx=5,
                    command=self._zoom_out).pack(side="left", padx=2)
         tk.Button(zoom_frame, text=" A+ ", bg="#38bdf8", fg="#0f172a",
-                   font=("Segoe UI", 9, "bold"), bd=0, padx=5,
+                   font=(UI_FONT, 9, "bold"), bd=0, padx=5,
                    command=self._zoom_in).pack(side="left", padx=2)
         hdr.columnconfigure(1, weight=1)
 
@@ -624,14 +624,14 @@ class NetProbeGUI:
         # Launch button
         self.scan_btn = tk.Button(ctrl, text="▶  LAUNCH SCAN",
                                    bg="#38bdf8", fg="#0f172a", activebackground="#0ea5e9",
-                                   font=("Segoe UI", 11, "bold"), bd=0, padx=16, pady=4,
+                                   font=(UI_FONT, 11, "bold"), bd=0, padx=16, pady=4,
                                    command=self._start_scan)
         self.scan_btn.grid(row=0, column=4, rowspan=2, padx=20, pady=3, sticky="ns")
 
         # Port hint label
         self.hint_lbl = tk.Label(ctrl,
             text="Presets: common | quick | top100 | 0-65535. Or type custom strings (e.g. 22,80,443 or 1-1024)",
-            bg="#0f172a", fg="#64748b", font=("Segoe UI", 8))
+            bg="#0f172a", fg="#64748b", font=(UI_FONT, 8))
         self.hint_lbl.grid(row=3, column=0, columnspan=5, sticky="w", padx=5)
 
         # ── Progress ────────────────────────────────────────────────────
@@ -679,11 +679,11 @@ class NetProbeGUI:
 
     def _apply_font_scale(self):
         sz = self.current_font_size
-        self.style.configure("TLabel", font=("Segoe UI", sz))
+        self.style.configure("TLabel", font=(UI_FONT, sz))
         self.title_lbl.configure(font=("Courier",  int(sz * 1.45), "bold"))
         self.terminal.configure( font=("Courier",  sz))
-        self.scan_btn.configure( font=("Segoe UI", sz, "bold"))
-        self.hint_lbl.configure( font=("Segoe UI", max(7, sz - 2)))
+        self.scan_btn.configure( font=(UI_FONT, sz, "bold"))
+        self.hint_lbl.configure( font=(UI_FONT, max(7, sz - 2)))
 
     def _zoom_in(self):
         if self.current_font_size < 28:
