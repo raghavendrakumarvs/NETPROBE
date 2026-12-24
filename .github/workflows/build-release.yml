@@ -41,8 +41,43 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force assets/fonts | Out-Null
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" -OutFile "assets/fonts/Inter.ttf"
-          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt" -OutFile "assets/fonts/OFL.txt"
+
+          $fontUrls = @(
+            "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+            "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
+          )
+          $licenseUrls = @(
+            "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+            "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/OFL.txt"
+          )
+
+          $fontDownloaded = $false
+          foreach ($url in $fontUrls) {
+            Write-Host "Trying Inter font source: $url"
+            & curl.exe --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 --retry-max-time 120 --output "assets/fonts/Inter.ttf" $url
+            if ($LASTEXITCODE -eq 0 -and (Test-Path "assets/fonts/Inter.ttf") -and (Get-Item "assets/fonts/Inter.ttf").Length -gt 100000) {
+              $fontDownloaded = $true
+              break
+            }
+            Remove-Item "assets/fonts/Inter.ttf" -ErrorAction SilentlyContinue
+          }
+          if (-not $fontDownloaded) {
+            throw "Unable to download the Inter font from the configured sources."
+          }
+
+          $licenseDownloaded = $false
+          foreach ($url in $licenseUrls) {
+            Write-Host "Trying Inter license source: $url"
+            & curl.exe --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 --retry-max-time 120 --output "assets/fonts/OFL.txt" $url
+            if ($LASTEXITCODE -eq 0 -and (Test-Path "assets/fonts/OFL.txt") -and (Get-Item "assets/fonts/OFL.txt").Length -gt 1000) {
+              $licenseDownloaded = $true
+              break
+            }
+            Remove-Item "assets/fonts/OFL.txt" -ErrorAction SilentlyContinue
+          }
+          if (-not $licenseDownloaded) {
+            throw "Unable to download the Inter font license from the configured sources."
+          }
       - name: Build on Windows
         if: runner.os == 'Windows'
         shell: pwsh
